@@ -1,6 +1,7 @@
 'use strict';
 import * as gp from "./gestionPresupuesto.js"
 
+//Muestra cualquier tipo de dato
 function mostrarDatoEnId(idElemento, valor) {
     const elemento = document.getElementById(idElemento);
     if (elemento) {
@@ -85,10 +86,19 @@ function mostrarGastosAgrupadosWeb(idElemento, agrup, periodo) {
     }
 }
 
+function repintar(){
+    mostrarDatoEnId("presupuesto", gp.mostrarPresupuesto());
+    mostrarDatoEnId("gastos-totales", gp.calcularTotalGastos())
+    mostrarDatoEnId("balance-total", gp.calcularBalance());
+    document.getElementById("listado-gastos-completo").innerHTML = "";
+    mostrarGastoWeb("listado-gastos-completo", gp.listarGastos());
+}
+
 
 export{
     mostrarDatoEnId,
     mostrarGastosAgrupadosWeb,
-    mostrarGastoWeb
+    mostrarGastoWeb,
+    repintar
 }
 
