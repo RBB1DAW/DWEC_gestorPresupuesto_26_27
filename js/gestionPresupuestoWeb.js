@@ -1,4 +1,5 @@
 'use strict';
+import * as gp from "./gestionPresupuesto.js"
 
 function mostrarDatoEnId(idElemento, valor) {
     const elemento = document.getElementById(idElemento);
