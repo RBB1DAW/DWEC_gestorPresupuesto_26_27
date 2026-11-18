@@ -91,7 +91,19 @@ function repintar(){
     mostrarDatoEnId("gastos-totales", gp.calcularTotalGastos())
     mostrarDatoEnId("balance-total", gp.calcularBalance());
     document.getElementById("listado-gastos-completo").innerHTML = "";
-    mostrarGastoWeb("listado-gastos-completo", gp.listarGastos());
+
+    for (let gasto of gp.listarGastos()){
+        mostrarGastoWeb("listado-gastos-completo", gasto);
+    }
+}
+
+let botonActualizarPres = document.getElementById("actualizarpresupuesto");
+    botonActualizarPres.addEventListener("click", actualizarPresupuestoWeb);
+
+function actualizarPresupuestoWeb(){
+    const presupuesto = parseInt(prompt("Introduce el presupuesto actualizado"));
+    gp.actualizarPresupuesto(presupuesto);
+    repintar();
 }
 
 
