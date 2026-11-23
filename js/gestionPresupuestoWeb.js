@@ -43,7 +43,19 @@ function mostrarGastoWeb(idElemento, gasto) {
     }
     divGasto.append(divEtiquetas);
 
+    let botonEditar = document.createElement("button");
+    botonEditar.type="button";
+    botonEditar.textContent="Editar";
+    botonEditar.classList = "gasto-editar";
+
+    let editarManejador = new EditarHandle();
+    editarManejador.gasto = gasto;
+
+    divGasto.append(botonEditar);
+
     contenedor.append(divGasto);
+
+
 }
 
 function mostrarGastosAgrupadosWeb(idElemento, agrup, periodo) {
@@ -119,6 +131,26 @@ function nuevoGastoWeb(){
     gp.anyadirGasto(gasto);
 
     repintar();
+}
+
+function EditarHandle(){
+    this.handleEvent = function(event){
+        let descripcion = prompt("Introduce una nueva descripción", this.gasto.descripcion);
+        let valor = patseInt(prompt("Introduce un nuevo valor", this.gasto.valor));
+        let fecha = Date.parse(prompt("Introduce una nueva fecha", this.gasto.fecha));
+        let etiquetas = prompt(
+            "Introduce las nuevas etiquetas separadas por comas", this.gasto.etiquetas.join(", ")) ;
+            //join muestra las etiquetas ya existentes separadas por una coma
+
+        let arrayEtiquetas = etiquetas.split(", "); //split convierte las etiquetas en array separadas por una coma
+
+        this.gasto.actualizarValor(valor);
+        this.gasto.actualizarDescripcion(descripcion);
+        this.gasto.actualizarFecha(fecha);
+        this.gasto.anyadirFecha(fecha);
+
+        repintar();
+    }
 }
 
 export{
