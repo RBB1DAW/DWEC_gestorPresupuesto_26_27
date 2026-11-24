@@ -39,6 +39,12 @@ function mostrarGastoWeb(idElemento, gasto) {
         const span = document.createElement('span');
         span.classList.add('gasto-etiquetas-etiqueta');
         span.textContent = etiqueta;
+
+        let borrarEtiquetas = new BorarrEtiquetasHandle();
+        borrarEtiquetas.gasto = gasto;
+        borrarEtiquetas.etiqueta = etiqueta;
+
+        span.addEventListener("click", borrarEtiquetas)
         divEtiquetas.append(span);
     }
     divGasto.append(divEtiquetas);
@@ -51,7 +57,7 @@ function mostrarGastoWeb(idElemento, gasto) {
     let editarManejador = new EditarHandle();
     editarManejador.gasto = gasto;
 
-    botonEditar.addEventListener("click", EditarHandle);
+    botonEditar.addEventListener("click", editarManejador);
     divGasto.append(botonEditar);
 
     let botonBorrar = document.createElement("button");
@@ -62,7 +68,7 @@ function mostrarGastoWeb(idElemento, gasto) {
     let borrarManejador = new BorrarHandle();
     borrarManejador.gasto = gasto; 
     
-    botonBorrar.addEventListener("click", BorrarHandle);
+    botonBorrar.addEventListener("click", borrarManejador);
     divGasto.append(botonBorrar);
 
     contenedor.append(divGasto);
@@ -148,7 +154,7 @@ function nuevoGastoWeb(){
 function EditarHandle(){
     this.handleEvent = function(event){
         let descripcion = prompt("Introduce una nueva descripción", this.gasto.descripcion);
-        let valor = patseInt(prompt("Introduce un nuevo valor", this.gasto.valor));
+        let valor = Number(prompt("Introduce un nuevo valor", this.gasto.valor));
         let fecha = Date.parse(prompt("Introduce una nueva fecha", this.gasto.fecha));
         let etiquetas = prompt(
             "Introduce las nuevas etiquetas separadas por comas", this.gasto.etiquetas.join(", ")) ;
@@ -159,7 +165,7 @@ function EditarHandle(){
         this.gasto.actualizarValor(valor);
         this.gasto.actualizarDescripcion(descripcion);
         this.gasto.actualizarFecha(fecha);
-        this.gasto.anyadirFecha(fecha);
+        this.gasto.anyadirEtiquetas(...etiquetas);
 
         repintar();
     }
@@ -172,7 +178,12 @@ function BorrarHandle(){
     }
 }
 
-
+function BorarrEtiquetasHandle(){
+    this.handleEvent = function(event){
+        this.gasto.borrarEtiquetas(this.etiqueta);
+        repintar();
+    }
+}
 
 export{
     mostrarDatoEnId,
