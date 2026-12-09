@@ -194,17 +194,19 @@ function filtrarGastos(filtros) {
 
         // Filtrar por descripción
         if (filtros.descripcionContiene &&
-            !gasto.descripcion.toLowerCase().includes(
+            !gasto.descripcion.toLowerCase().includes( 
                 filtros.descripcionContiene.toLowerCase()
+                //esta consultando que la descripcion del gasto en minusculas no se incluya en 
+                //la descripcion del filtros en minusculas
             )) {
             return false;
         }
 
         // Filtrar por etiquetas
-        if (filtros.etiquetasTiene &&
-            !gasto.etiquetas.some(function(etiqueta) {
-                return filtros.etiquetasTiene.some(function(etiquetaFiltro) {
-                    return etiqueta.toLowerCase() === etiquetaFiltro.toLowerCase();
+        if (filtros.etiquetasTiene && //comprueba que tenga un valor verdadero, haya o no etiquetas en ese obj
+            !gasto.etiquetas.some(function(etiqueta) { //some recorre el array de etiquetas de gastos y comprueba si 1 de los elementos cumple la condicion
+                return filtros.etiquetasTiene.some(function(etiquetaFiltro) { //some recorre el array de etiquetas de filtros
+                    return etiqueta.toLowerCase() === etiquetaFiltro.toLowerCase(); //comprueba si la etiqueta del gasto coincide con la etiqueta del filtro
                 });
             })) {
             return false;
@@ -214,40 +216,47 @@ function filtrarGastos(filtros) {
     });
 }
 
-
+//obtiene el total de dinero gastado agrupando los gastos en un periodo determinado aplicando unos filtros
 function agruparGastos(periodo = "mes", etiquetas = [], fechaDesde, fechaHasta) {
 
     if (fechaHasta === undefined) {
-        fechaHasta = new Date().toISOString().split("T")[0];
+        fechaHasta = new Date().toISOString().split("T")[0]; 
+        /* new Date crea un nuevo objeto Date con la fecha y hora actual, parecido a Wed Nov 25 2026 11:30:00
+        .toISOString convierte la fecha en una cadena de texto con un formato estándar, parecido a 2026-11-25T10:30:00.000Z
+        .split sirve para dividir una cadena de texto con un separador (en este caso T), devuelve un array con 2 elementos:
+            [ "2026-11-25",
+            "10:30:00.000Z" ]
+        seleccionamos el separador "T" y utilizamos [0] para que acceda solo al primer elemento, por lo que devuelve "2026-11-25" */
     }
 
-    let filtros = {
-        fechaHasta: fechaHasta
+    let filtros = { //creamos una variable filtros
+        fechaHasta: fechaHasta //le asignamos un objeto que contiene la propiedad fechaHasta, cuyo valor es la variable fechaHasta
     };
 
     if (etiquetas.length > 0) {
-        filtros.etiquetasTiene = etiquetas;
+        filtros.etiquetasTiene = etiquetas; //añadimos una nueva propiedad al objeto filtros con el valor del array
     }
 
     if (fechaDesde !== undefined) {
-        filtros.fechaDesde = fechaDesde;
+        filtros.fechaDesde = fechaDesde; //añadimos una nueva propiedad al objeto filtros con el valor de la variable
     }
 
-    let gastosFiltrados = filtrarGastos(filtros);
+    let gastosFiltrados = filtrarGastos(filtros); 
+    //le pasamos filtros como argumento para obtener los gastos con esas condiciones, devuelve un array
 
     return gastosFiltrados.reduce(function(acc, gasto) {
 
-        let clave = gasto.obtenerPeriodoAgrupacion(periodo);
+        let clave = gasto.obtenerPeriodoAgrupacion(periodo); //devuelve el período en un string ("anyo", "anyo-mes", "anyo-mes-dia")
 
-        if (acc[clave] === undefined) {
-            acc[clave] = 0;
+        if (acc[clave] === undefined) { //comprobamos si ya se ha definido
+            acc[clave] = 0; //en caso de que sea la 1ª vez que aparece, se le da el valor 0
         }
 
-        acc[clave] += gasto.valor;
+        acc[clave] += gasto.valor; //suma el valor de los gastos que hay en el periodo que especifica
 
         return acc;
 
-    }, {});
+    }, {}); //{} indica el valor inicial del acc, comienza siendo un objeto vacío
 }
 
 

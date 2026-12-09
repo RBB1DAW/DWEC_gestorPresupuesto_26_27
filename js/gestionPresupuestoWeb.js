@@ -185,6 +185,13 @@ function BorarrEtiquetasHandle(){
     }
 }
 
+function nuevoGastoWebFormulario(){
+    this.handleEvent = function(){
+        let plantillaFormulario = document.getElementById("formulario-template").content.cloneNode(true);
+        let formulario = plantillaFormulario.querySelector("form");
+    }
+}
+
 export{
     mostrarDatoEnId,
     mostrarGastosAgrupadosWeb,
