@@ -186,18 +186,37 @@ function BorarrEtiquetasHandle(){
 }
 
 function nuevoGastoWebFormulario(){
-    this.handleEvent = function(){
         let plantillaFormulario = document.getElementById("formulario-template").content.cloneNode(true);
         let formulario = plantillaFormulario.querySelector("form");
 
+        event.currentTarget.disabled = true; //Desactiva el botón que ha pillado
+
         formulario.addEventListener("submit", function(event){
-            event.preventDefault(); //Evita que la página se recargue
+            event.preventDefault(); //Evita que la página se recargue para que no envíe muchos formularios vacíos
+            
+            let formulario = event.currentTarget; //Este formulario es el objetivo del evento
+
+            let desc = formulario.descripcion.value;
+            let valor = Number(formulario.valor.value);
+            let fecha = formulario.fecha.value;
+            let etiquetas = formulario.etiquetas.value;
+            
+            let gasto = new gp.CrearGasto(desc, valor, fecha, ...etiquetas)
+            gp.anyadirGasto(gasto);
+            repintar();
+
+            document.getElementById("anyadirgasto-formulario").disabled = false; //Vuelve a activar el botón
+        })
+
+        let cancelarHandle = new CancelarFormHandle();
+        cancelarHandle.formulario = formulario;
+        cancelarHandle.boton = formulario.querySelector("button.cancelar")
+        botonCancelar.addEventListener("click", cancelar);
 
             
+        }
+    
 
-        })
-    }
-}
 
 export{
     mostrarDatoEnId,
