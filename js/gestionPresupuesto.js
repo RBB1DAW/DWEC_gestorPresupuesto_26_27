@@ -85,11 +85,12 @@ function CrearGasto(descripcion, valor, fecha, ...etiquetas) { //...permite no s
         for (let etiqueta of this.etiquetas){
             textoEtiquetas += `- ${etiqueta}\n`
         }
-       
-        return `Gasto correspondiente a ${this.descripcion} con valor ${this.valor} €.
-        Fecha: ${new Date(this.fecha).toLocaleString()}
-        Etiquetas:
-        ${textoEtiquetas}`;}
+        
+return `Gasto correspondiente a ${this.descripcion} con valor ${this.valor} €.
+Fecha: ${new Date(this.fecha).toLocaleString()}
+Etiquetas:
+${textoEtiquetas}`;
+}
 
     this.actualizarFecha = function (fecha){
         let fechaTimestamp = Date.parse(fecha)

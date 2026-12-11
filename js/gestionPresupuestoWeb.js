@@ -189,6 +189,13 @@ function nuevoGastoWebFormulario(){
     this.handleEvent = function(){
         let plantillaFormulario = document.getElementById("formulario-template").content.cloneNode(true);
         let formulario = plantillaFormulario.querySelector("form");
+
+        formulario.addEventListener("submit", function(event){
+            event.preventDefault(); //Evita que la página se recargue
+
+            
+
+        })
     }
 }
 
