@@ -185,38 +185,48 @@ function BorarrEtiquetasHandle(){
     }
 }
 
-function nuevoGastoWebFormulario(){
-        let plantillaFormulario = document.getElementById("formulario-template").content.cloneNode(true);
-        let formulario = plantillaFormulario.querySelector("form");
+function manejarSubmit(event){
+     event.preventDefault(); //Evita que la página se recargue para que no envíe muchos formularios vacíos
+    let formulario = event.currentTarget; //Este formulario es el objetivo del evento
 
-        event.currentTarget.disabled = true; //Desactiva el botón que ha pillado
-
-        formulario.addEventListener("submit", function(event){
-            event.preventDefault(); //Evita que la página se recargue para que no envíe muchos formularios vacíos
-            
-            let formulario = event.currentTarget; //Este formulario es el objetivo del evento
-
-            let desc = formulario.descripcion.value;
+    let desc = formulario.descripcion.value;
             let valor = Number(formulario.valor.value);
             let fecha = formulario.fecha.value;
             let etiquetas = formulario.etiquetas.value;
             
-            let gasto = new gp.CrearGasto(desc, valor, fecha, ...etiquetas)
+            let gasto = new gp.CrearGasto(desc, valor, fecha, ...etiquetas.split(", "))
             gp.anyadirGasto(gasto);
-            repintar();
+            repintar(); 
 
             document.getElementById("anyadirgasto-formulario").disabled = false; //Vuelve a activar el botón
-        })
+}
+
+function CancelarFormHandle(){
+    this.handleEvent = function(event){
+        this.formulario.remove();
+        this.boton.disabled = false;
+    }
+}
+
+function nuevoGastoWebFormulario(){
+        let plantillaFormulario = document.getElementById("formulario-template").content.cloneNode(true);
+        let formulario = plantillaFormulario.querySelector("form");
+
+        formulario.addEventListener("submit", manejarSubmit) //Llama a la función de enviar (submit)
 
         let cancelarHandle = new CancelarFormHandle();
         cancelarHandle.formulario = formulario;
-        cancelarHandle.boton = formulario.querySelector("button.cancelar")
-        botonCancelar.addEventListener("click", cancelar);
+        cancelarHandle.boton = document.getElementById("anyadirgasto-formulario");
+        formulario.querySelector("button.cancelar").addEventListener("click", cancelarHandle);
 
-            
+        document.getElementById("anyadirgasto-formulario").disabled = true;
+        document.getElementById("controlesprincipales").append(plantillaFormulario);
         }
-    
 
+
+
+    
+document.getElementById("anyadirgasto-formulario").addEventListener("click", nuevoGastoWebFormulario);
 
 export{
     mostrarDatoEnId,
