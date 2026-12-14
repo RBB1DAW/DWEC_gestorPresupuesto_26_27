@@ -60,6 +60,7 @@ function mostrarGastoWeb(idElemento, gasto) {
     botonEditar.addEventListener("click", editarManejador);
     divGasto.append(botonEditar);
 
+
     let botonBorrar = document.createElement("button");
     botonBorrar.type="button";
     botonBorrar.textContent="Borrar";
@@ -71,8 +72,19 @@ function mostrarGastoWeb(idElemento, gasto) {
     botonBorrar.addEventListener("click", borrarManejador);
     divGasto.append(botonBorrar);
 
-    contenedor.append(divGasto);
 
+    let botonEditarForm = document.createElement("button");
+    botonEditarForm.type="button";
+    botonEditarForm.setAttribute('class', 'gasto-editar-formulario')
+    botonEditarForm.classList = "Editar (formulario)";
+
+    let editarHandler = new EditarHandleFormulario();
+    editarHandler.gasto = gasto;
+
+    botonEditarForm.addEventListener("click", editarHandler);
+    divGasto.append(botonEditarForm);
+
+    contenedor.append(divGasto);
 
 }
 
@@ -223,7 +235,26 @@ function nuevoGastoWebFormulario(){
         document.getElementById("controlesprincipales").append(plantillaFormulario);
         }
 
+function EditarHandleFormulario(){
+    this.handleEvent = function(event){
+        //Tiene que clonar la plantilla del formulario
+        let plantillaForm = document.getElementById("formulario-template").content.cloneNode(true);
+        let form = plantillaForm.querySelector("form");
 
+        form.descripcion.value = this.gasto.descripcion;
+        form.valor.value = Number(this.gasto.valor);
+        form.fecha.value = this.gasto.fecha;
+        form.etiquetas.value = this.gasto.etiquetas.join(", ");
+
+        let manejadorSubmit = new ManejarEditarSubmit();
+        manejadorSubmit.gasto = this.gasto;
+
+        formulario.addEventListener("submit", manejadorSubmit)
+
+
+
+    }
+}
 
     
 document.getElementById("anyadirgasto-formulario").addEventListener("click", nuevoGastoWebFormulario);
