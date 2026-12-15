@@ -74,9 +74,9 @@ function mostrarGastoWeb(idElemento, gasto) {
 
 
     let botonEditarForm = document.createElement("button");
-    botonEditarForm.type="button";
-    botonEditarForm.setAttribute('class', 'gasto-editar-formulario')
-    botonEditarForm.classList = "Editar (formulario)";
+    botonEditarForm.type='button';
+    botonEditarForm.classList.add('gasto-editar-formulario')
+    botonEditarForm.textContent  = "Editar (formulario)";
 
     let editarHandler = new EditarHandleFormulario();
     editarHandler.gasto = gasto;
@@ -235,23 +235,59 @@ function nuevoGastoWebFormulario(){
         document.getElementById("controlesprincipales").append(plantillaFormulario);
         }
 
+document.getElementById("anyadirgasto-formulario").addEventListener("click", nuevoGastoWebFormulario)
+
+
+function ManejarEditarSubmit(){
+    this.handleEvent = function(event){
+        event.preventDefault();
+
+        let form = event.currentTarget;
+
+        let descripcion = form.descripcion.value;
+        let valor = Number(form.valor.value);
+        let fecha = form.fecha.value;
+        let etiquetas = form.etiquetas.value.split(", ");
+
+        this.gasto.actualizarDescripcion(descripcion);
+        this.gasto.actualizarValor(valor);
+        this.gasto.actualizarFecha(fecha);
+        this.gasto.anyadirEtiquetas(...this.gasto.etiquetas);
+
+        for(let etiqueta of etiquetas){
+            if(etiqueta.trim() !== ""){
+                this.gasto.anyadirEtiquetas(etiqueta.trim());
+            }
+        }
+        repintar();
+    }
+}
+
+
+
 function EditarHandleFormulario(){
     this.handleEvent = function(event){
         //Tiene que clonar la plantilla del formulario
         let plantillaForm = document.getElementById("formulario-template").content.cloneNode(true);
         let form = plantillaForm.querySelector("form");
 
-        form.descripcion.value = this.gasto.descripcion;
+        //Se iguala el value a la info del gasto para que se muestre en el formulario 
+        form.descripcion.value = this.gasto.descripcion; 
         form.valor.value = Number(this.gasto.valor);
         form.fecha.value = this.gasto.fecha;
         form.etiquetas.value = this.gasto.etiquetas.join(", ");
 
         let manejadorSubmit = new ManejarEditarSubmit();
         manejadorSubmit.gasto = this.gasto;
+        form.addEventListener("submit", manejadorSubmit)
 
-        formulario.addEventListener("submit", manejadorSubmit)
+        let cancelarHandle = new CancelarFormHandle();
+        cancelarHandle.formulario = form;
+        cancelarHandle.boton = event.currentTarget;
+        form.querySelector("button.cancelar").addEventListener("click", cancelarHandle)
 
-
+        event.currentTarget.disabled = true;
+        event.currentTarget.parentElement.append(plantillaForm)
 
     }
 }
